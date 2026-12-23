@@ -1,0 +1,55 @@
+{
+  "name": "monaco-blood",
+  "version": "0.1.0",
+  "description": "Blood language support for the Monaco editor",
+  "keywords": [
+    "blood",
+    "blood-lang",
+    "monaco",
+    "monaco-editor",
+    "monarch",
+    "syntax-highlighting"
+  ],
+  "license": "MIT",
+  "author": "monaco-blood contributors",
+  "homepage": "https://github.com/aewing/monaco-blood#readme",
+  "bugs": "https://github.com/aewing/monaco-blood/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aewing/monaco-blood.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "check": "tsc",
+    "test": "node --test --test-concurrency=1 \"test/*.test.ts\"",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "demo": "esbuild main=demo/main.ts editor.worker=monaco-editor/editor/editor.worker --bundle --format=esm --loader:.blood=text --loader:.ttf=file --outdir=demo/out --servedir=demo --serve=127.0.0.1:8000"
+  },
+  "peerDependencies": {
+    "monaco-editor": ">=0.50.0 <1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "monaco-editor": "^0.58.0",
+    "typescript": "^7.1.2",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  },
+  "overrides": {
+    "dompurify": "^3.5.0"
+  }
+}

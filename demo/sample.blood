@@ -1,0 +1,54 @@
+/// A shop that prices carts, written to show Blood's syntax.
+namespace shop
+
+@derive(Copy, Eq) pub enum Size { Small, Large, Custom { grams: u64 } }
+
+pub struct Line { sku: str, size: Size, qty: u64 = 1, r#type: str = "coffee" }
+
+@derive(Eq, Show) pub enum Refused { Empty, TooBig { max: u64 } }
+
+type Percent = u64 where self <= 100
+
+const BOLD: [u8; 4] = b"\x1b[1m"
+const SKU: str = r#"^"\w+"$"#
+
+/// The price of one line in cents.
+pub fn Line.price(line: Line) -> u64 {
+    let each = match line.size {
+        .Small => 4_50
+        .Large => 6_00u64
+        .Custom { grams } if grams < 0xFF => grams * 2
+        .Custom { grams } => grams + 0b1010
+    }
+    each * line.qty
+}
+
+pub fn total(lines: Vec<Line>, max: u64 = 10_000) -> u64 fails { Refused }
+    requires max > 0
+{
+    if lines.is_empty() { fail .Empty }
+    let sum = 0
+    for line in lines { sum += line.price() } // reads each line, so nothing moves
+    if sum > max { fail .TooBig { max } }
+    sum
+}
+
+pub fn receipt(name: str, lines: Vec<Line>) -> str {
+    let cents = total(lines) catch { _ => 0 }
+    "$name owes $$${cents / 100}.${if cents % 100 < 10 { "0${cents % 100}" } else { "${cents % 100}" }}\n"
+}
+
+fn is_blank(b: u8) -> bool { b == ' ' || b == '\t' }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let lines: Vec<Line> = [
+        Line { sku: "bean", size: .Small },
+        Line { sku: "oat", size: .Custom { grams: 12 }, qty: 2 },
+    ]
+    std.sys.Stdio.write_out(receipt("Table 4", lines))?
+}
+
+test "an empty cart is refused" {
+    let refused = try { total([])?; false } catch { Refused.Empty => true, _ => false }
+    assert refused && is_blank('\t')
+}

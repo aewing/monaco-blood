@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>monaco-blood</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="out/main.css" />
+    <style>
+      :root { color-scheme: light; --page: #f3f3f3; --text: #1f1f1f; --line: #d4d4d4; }
+      :root[data-theme="dark"] { color-scheme: dark; --page: #252526; --text: #e4e4e4; --line: #3c3c3c; }
+      body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--text); font: 14px system-ui, sans-serif; }
+      header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+      h1 { margin: 0 auto 0 0; font-size: 15px; font-weight: 600; }
+      #editor { flex: 1; min-height: 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>monaco-blood</h1>
+      <button id="theme" type="button"></button>
+    </header>
+    <div id="editor"></div>
+    <script type="module" src="out/main.js"></script>
+  </body>
+</html>

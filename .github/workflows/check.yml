@@ -25,7 +25,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm test
-      - run: npm pack --dry-run
+      - run: npm pack
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: package, path: monaco-blood-*.tgz, if-no-files-found: error }
       # The oldest version that `peerDependencies` allows.
       - run: test/consumer.sh 0.50.0
       - run: npm install --no-save --ignore-scripts monaco-editor@0.50.0

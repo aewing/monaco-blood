@@ -95,6 +95,8 @@ npm run demo    # http://127.0.0.1:8000
 
 The tests compare this tokenizer with Blood's official TextMate grammar on real Blood files. The few intended differences and their reasons are in [`test/compare.test.ts`](https://github.com/aewing/monaco-blood/blob/main/test/compare.test.ts). Any other difference fails.
 
+To publish, raise `version` in `package.json` and merge it. The `publish` workflow puts a version that npm doesn't have on npm, and then makes the release on GitHub.
+
 ## License
 
 [MIT](LICENSE). The tokenizer and language configuration are adapted from Blood's own, which are MIT, copyright Anomaly.

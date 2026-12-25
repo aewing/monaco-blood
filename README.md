@@ -97,6 +97,8 @@ The tests compare this tokenizer with Blood's official TextMate grammar on real 
 
 To publish, raise `version` in `package.json` and merge it. The `publish` workflow puts a version that npm doesn't have on npm, and then makes the release on GitHub.
 
+The package's settings on npm must list this repository and `publish.yml` as a trusted publisher that may run `npm publish`. npm drops a new entry that publishes nothing within two days, and `npm publish` then fails with a 404. Add the entry again and rerun the workflow.
+
 ## License
 
 [MIT](LICENSE). The tokenizer and language configuration are adapted from Blood's own, which are MIT, copyright Anomaly.

@@ -11,6 +11,8 @@ interface Difference {
   text: string;
   before: string;
   after: string;
+  /** The lines before this one. */
+  above: string;
   line: number;
 }
 
@@ -18,7 +20,7 @@ interface Difference {
 function differences(source: string): Difference[] {
   const official = officialTokens(source);
   const ours = ourTokens(source);
-  return source.split("\n").flatMap((text, row) => {
+  return source.split("\n").flatMap((text, row, lines) => {
     const a = official[row]!;
     const b = ours[row]!;
     assert.equal(a.length, text.length);
@@ -34,6 +36,7 @@ function differences(source: string): Difference[] {
         text: text.slice(start, end),
         before: text.slice(0, start),
         after: text.slice(end),
+        above: lines.slice(0, row).join("\n"),
         line: row + 1,
       });
     }
@@ -55,7 +58,7 @@ const intended: { name: string; reason: string; examples: string[]; accepts(diff
   {
     name: "a word after a range is not a member",
     reason: "The official grammar takes the last dot of `..` for a member's dot, so it misses types and keywords there.",
-    examples: ["0..u8.MAX", "0..race { a(), b() }"],
+    examples: ["0..u8.MAX", "0..race { a(), b() }", "@limit(0..u8.MAX) x"],
     accepts: ({ official, ours, text, before }) =>
       before.endsWith("..") && /^[a-z_]\w*$/.test(text)
       && ["plain", "function"].includes(official)
@@ -111,6 +114,13 @@ const intended: { name: string; reason: string; examples: string[]; accepts(diff
     examples: ['"${a // b}"'],
     // The `//` must come before the brace that closes the interpolation.
     accepts: ({ official, before, text }) => official === "comment" && /\$\{[^}"]*\/\//.test(before + text),
+  },
+  {
+    name: "a tagged block string may hold quotes",
+    reason: "The official grammar only opens a block string where no name touches the quotes. After `html.strict` it reads an ordinary string, which ends at the next quote.",
+    examples: ['html.strict"""\n    <annotation-xml encoding="text/html">\n    """?'],
+    // The last tagged `"""` above must still be open: no line since then starts with `"""`.
+    accepts: ({ ours, above }) => ours === "string" && /\w"""[ \t]*(?:\n(?![ \t]*"""(?!")).*)*$/.test(above),
   },
 ];
 

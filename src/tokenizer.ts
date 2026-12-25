@@ -188,6 +188,10 @@ export const bloodLanguage: languages.IMonarchLanguage = {
       { include: "@comments" },
       { include: "@literals" },
       { include: "@numbers" },
+      // Members, as in `leading`, but the official grammar gives operators no color here. The range
+      // comes first, so that `u8` in `0..u8.MAX` stays a type.
+      [/\.\.[.=]?/, ""],
+      [/(\.)((?:r#[A-Za-z_]|[a-z_])\w*)/, ["", "identifier"]],
       [/r#[A-Za-z_]\w*/, "identifier"],
       [/[A-Za-z_]\w*/, { cases: { "true|false": "keyword.constant", "@scalarTypes": "type.primitive", "[A-Z].*": "type", "@default": "identifier" } }],
       [/[;,:]/, "delimiter"],

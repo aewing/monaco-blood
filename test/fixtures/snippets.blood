@@ -19,6 +19,19 @@ impl Area for Shape {
 
 struct r#fn { r#match: u64, pair: ((u8, u8), u8) }
 
+@deriver(std.meta.derive_ordinal, uses: [std.u8.to_u64])
+pub trait Ordinal { fn index(id: Self) -> u64 }
+
+@derive(r#std.r#Copy) struct Point { x: f64, y: f64 }
+
+priv linear struct Ticket { id: u64 }
+
+pub shareable service Log { fn info(msg: str); }
+
+pub bundle Native = { std.sys.Host, std.sys.Clock.Live }
+
+fn total(shapes: view [dyn Area]) -> f64 { 0.0 }
+
 /// Halves `n`, rounding down.
 pub fn half(n: u64) -> u64
     requires n > 0
@@ -41,6 +54,9 @@ fn strings(name: str, xs: Vec<u64>) -> str {
         ${name}: "quoted" and ""doubled""
         \t$$5 $name
           deeper ${ { let n = 1; n } }
+        """
+    let tagged = html.strict"""
+        <a class="name" href="/users/$name">${name}</a>
         """
     "${nested}${escapes}${raw}${lines}${block}"
 }
@@ -67,6 +83,15 @@ fn contextual(all: bool, scope: u64, race: Vec<u64>) needs { std.Tasks } fails {
     scope(max_concurrency = 4) { with_timeout(5) { a() } }
 }
 
+// In a contract, the brace after a name opens the function's body.
+fn checked(all: bool, race: bool) -> bool
+    requires all
+    requires race { true }
+
+fn kept(all: bool) -> bool ensures all { true }
+
 fn generate(body: std.meta.Expr) -> std.meta.Expr { quote { $body.len() } }
+
+fn call(skip: std.meta.Expr, at: std.meta.Expr) -> std.meta.Expr { quote { $(skip)(mut $at) } }
 
 prop "sorting twice changes nothing" (xs: Vec<u64>) { assert xs.sorted().sorted() == xs.sorted() }

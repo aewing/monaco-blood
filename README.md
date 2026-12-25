@@ -2,7 +2,7 @@
 
 [Blood](https://github.com/anomalyco/blood) support for the [Monaco editor](https://github.com/microsoft/monaco-editor): syntax highlighting, comment toggling, bracket matching and indentation.
 
-It needs no WebAssembly and has no dependencies besides Monaco. Highlighting follows Blood 0.0.19.
+It needs no WebAssembly and has no dependencies besides Monaco. Highlighting follows Blood 0.0.23.
 
 ## Install
 
@@ -80,7 +80,7 @@ This package doesn't check code. Blood's language server does, but `blood lsp` i
 
 Give each model the real `file://` address of its file, so that the server can find it. Accept connections only from your own page, by checking the `Origin` header and a token, because any website can try to open a WebSocket to localhost.
 
-In Blood 0.0.19 the server reports errors as you type and offers hovers, go to definition, symbols and folding. It has no completion yet.
+In Blood 0.0.23 the server reports errors as you type and offers hovers, go to definition, symbols and folding. It has no completion yet.
 
 This package contains neither the backend nor the client. The server's side of this was tried with a small script, but not the whole chain with Monaco.
 

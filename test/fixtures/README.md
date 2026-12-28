@@ -1,6 +1,6 @@
 # Test fixtures
 
-`upstream/` holds unmodified files from [Blood](https://github.com/anomalyco/blood) at `v0.0.23`, under the [MIT license](upstream/LICENSE) that comes with them:
+`upstream/` holds unmodified files from [Blood](https://github.com/anomalyco/blood) at `v0.0.26`, under the [MIT license](upstream/LICENSE) that comes with them:
 
 - `blood.tmLanguage.json`, the official TextMate grammar, from `editors/textmate/`.
 - `examples/`, the examples that ship with the toolchain, from `skills/blood/examples/`.
